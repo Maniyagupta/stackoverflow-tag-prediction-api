@@ -1,0 +1,180 @@
+{
+  "architecture": "PyTorch Embedding + bidirectional LSTM + linear classifier",
+  "labels": [
+    "c#",
+    "php",
+    "java",
+    "iphone",
+    "javascript",
+    "python",
+    "c++",
+    "asp.net",
+    "jquery",
+    ".net",
+    "sql",
+    "ruby-on-rails",
+    "html",
+    "c",
+    "android"
+  ],
+  "n_posts_used": 3020,
+  "n_train": 2416,
+  "n_test": 604,
+  "device": "cpu",
+  "epochs": 8,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 2.5722366634168123,
+      "accuracy": 0.19039735099337748,
+      "macro_f1": 0.03831473643709119
+    },
+    {
+      "epoch": 2,
+      "train_loss": 2.395902445441798,
+      "accuracy": 0.26490066225165565,
+      "macro_f1": 0.11373127978371872
+    },
+    {
+      "epoch": 3,
+      "train_loss": 2.174664375029112,
+      "accuracy": 0.33774834437086093,
+      "macro_f1": 0.19742899369133543
+    },
+    {
+      "epoch": 4,
+      "train_loss": 1.9476389979061328,
+      "accuracy": 0.34933774834437087,
+      "macro_f1": 0.2297434321502177
+    },
+    {
+      "epoch": 5,
+      "train_loss": 1.76354865337673,
+      "accuracy": 0.4155629139072848,
+      "macro_f1": 0.31186654635785166
+    },
+    {
+      "epoch": 6,
+      "train_loss": 1.5575878745631169,
+      "accuracy": 0.40728476821192056,
+      "macro_f1": 0.33108864486139156
+    },
+    {
+      "epoch": 7,
+      "train_loss": 1.3662466563676532,
+      "accuracy": 0.42549668874172186,
+      "macro_f1": 0.3387387310157152
+    },
+    {
+      "epoch": 8,
+      "train_loss": 1.1900015332196887,
+      "accuracy": 0.43543046357615894,
+      "macro_f1": 0.3424376452957806
+    }
+  ],
+  "final_classification_report": {
+    "c#": {
+      "precision": 0.5483870967741935,
+      "recall": 0.504950495049505,
+      "f1-score": 0.5257731958762887,
+      "support": 101.0
+    },
+    "php": {
+      "precision": 0.5833333333333334,
+      "recall": 0.6086956521739131,
+      "f1-score": 0.5957446808510638,
+      "support": 92.0
+    },
+    "java": {
+      "precision": 0.3269230769230769,
+      "recall": 0.7183098591549296,
+      "f1-score": 0.44933920704845814,
+      "support": 71.0
+    },
+    "iphone": {
+      "precision": 0.5757575757575758,
+      "recall": 0.40425531914893614,
+      "f1-score": 0.475,
+      "support": 47.0
+    },
+    "javascript": {
+      "precision": 0.2222222222222222,
+      "recall": 0.45454545454545453,
+      "f1-score": 0.29850746268656714,
+      "support": 44.0
+    },
+    "python": {
+      "precision": 0.6046511627906976,
+      "recall": 0.5909090909090909,
+      "f1-score": 0.5977011494252874,
+      "support": 44.0
+    },
+    "c++": {
+      "precision": 0.4090909090909091,
+      "recall": 0.24324324324324326,
+      "f1-score": 0.3050847457627119,
+      "support": 37.0
+    },
+    "asp.net": {
+      "precision": 0.5,
+      "recall": 0.3333333333333333,
+      "f1-score": 0.4,
+      "support": 30.0
+    },
+    "jquery": {
+      "precision": 0.35294117647058826,
+      "recall": 0.23076923076923078,
+      "f1-score": 0.27906976744186046,
+      "support": 26.0
+    },
+    ".net": {
+      "precision": 0.5,
+      "recall": 0.04,
+      "f1-score": 0.07407407407407407,
+      "support": 25.0
+    },
+    "sql": {
+      "precision": 0.3076923076923077,
+      "recall": 0.2,
+      "f1-score": 0.24242424242424243,
+      "support": 20.0
+    },
+    "ruby-on-rails": {
+      "precision": 0.6,
+      "recall": 0.15,
+      "f1-score": 0.24,
+      "support": 20.0
+    },
+    "html": {
+      "precision": 0.2222222222222222,
+      "recall": 0.11764705882352941,
+      "f1-score": 0.15384615384615385,
+      "support": 17.0
+    },
+    "c": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 15.0
+    },
+    "android": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1-score": 0.5,
+      "support": 15.0
+    },
+    "accuracy": 0.43543046357615894,
+    "macro avg": {
+      "precision": 0.45021473888514174,
+      "recall": 0.3286661380322999,
+      "f1-score": 0.3424376452957806,
+      "support": 604.0
+    },
+    "weighted avg": {
+      "precision": 0.47094833619171533,
+      "recall": 0.43543046357615894,
+      "f1-score": 0.4200869816516476,
+      "support": 604.0
+    }
+  }
+}
