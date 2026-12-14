@@ -14,8 +14,9 @@ st.set_page_config(
     page_title="StackTag AI",
     page_icon="🏷️",
     layout="wide",
-    initial_sidebar_state="expanded"
+    initial_sidebar_state="collapsed"
 )
+
 
 ROOT = Path(__file__).resolve().parent
 MODEL_PATH = ROOT / "models" / "ChatGPT_ML_TFIDF_LogisticRegression.joblib"
