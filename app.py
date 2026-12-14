@@ -35,7 +35,27 @@ html, body, [class*="css"] {
 }
 
 .stApp {
-    background-color: #F7F8FC;
+    color: #F7F8FC;
+}
+[data-testid="stMain"] p,
+[data-testid="stMain"] h1,
+[data-testid="stMain"] h2,
+[data-testid="stMain"] h3,
+[data-testid="stMain"] label,
+[data-testid="stMain"] [data-testid="stMetricLabel"],
+[data-testid="stMain"] [data-testid="stMetricValue"],
+[data-testid="stMain"] [data-testid="stCaptionContainer"] {
+    color: #1F2937 !important;
+}
+
+/* Keep the welcome banner text white */
+.hero,
+.hero h1 {
+    color: white !important;
+}
+
+.hero p {
+    color: #DBEAFE !important;
 }
 
 .block-container {
