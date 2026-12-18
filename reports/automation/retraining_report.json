@@ -1,11 +1,11 @@
 {
-  "timestamp": "2026-12-18T15:46:37.130779+00:00",
+  "timestamp": "2026-12-18T16:07:16.477611+00:00",
   "training_questions": 4628,
   "test_questions": 409,
   "training_hash": "8bd97761f6bf483cf2d4fe68472b3f660879e9ebc9fcdd2972a0d05e95bf5a76",
   "evaluation_hash": "df9b947ce344f8707a11fbb8b9abf287e65a4a8bb28e44f4263208c69caf6ab9",
   "production_hash": "b97bdd0fbbc07a4879751fa059dc75ba29bf7c5067e278f978e2de5a2596f9cf",
-  "candidate_hash": "0f165554cbc8ad2f995950c7237d4275143a9413a2f13a28dfe3738201e03744",
+  "candidate_hash": "219d44888fd2f407fb0a975309dc64067d4ebdf04f0ae7319b89e191d91c6bc4",
   "baseline_metrics": {
     "accuracy": 0.3251833740831296,
     "macro_f1": 0.3179828030250972,
