@@ -1,0 +1,4 @@
+Model,Accuracy (%),Macro F1 (%),Weighted F1 (%),Supported Tags
+V1 - Existing baseline,32.52,31.8,35.95,15
+V2 - New data only,51.1,42.36,52.16,14
+V3 - Combined data,50.37,43.17,52.68,15

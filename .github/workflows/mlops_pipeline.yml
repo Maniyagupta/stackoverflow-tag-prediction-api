@@ -1,0 +1,113 @@
+name: Stack Overflow MLOps Pipeline
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+    - cron: '0 7 * * 0'
+
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Pipeline execution mode
+        required: true
+        default: full
+        type: choice
+        options:
+          - ingestion
+          - full
+          - force-retrain
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stackoverflow-mlops
+  cancel-in-progress: false
+
+jobs:
+  mlops-pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: pip
+          cache-dependency-path: requirements-training.txt
+
+      - name: Install training dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-training.txt
+          python -m pip check
+
+      - name: Determine execution mode
+        id: mode
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          MANUAL_MODE: ${{ inputs.mode }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "mode=$MANUAL_MODE" >> "$GITHUB_OUTPUT"
+          elif [ "$EVENT_SCHEDULE" = "0 6 * * *" ]; then
+            echo "mode=ingestion" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=full" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run MLOps pipeline
+        env:
+          PIPELINE_MODE: ${{ steps.mode.outputs.mode }}
+        run: |
+          if [ "$PIPELINE_MODE" = "ingestion" ]; then
+            python src/ChatGPT_pipeline.py --ingest-only
+          elif [ "$PIPELINE_MODE" = "force-retrain" ]; then
+            python src/ChatGPT_pipeline.py --force-retrain
+          else
+            python src/ChatGPT_pipeline.py
+          fi
+
+      - name: Upload execution reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mlops-reports-${{ github.run_id }}
+          path: |
+            reports/automation/*.json
+            reports/retraining/*.json
+          retention-days: 30
+
+      - name: Persist pipeline state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add data/combined_dataset.csv
+          git add data/conflicting_questions.csv
+
+          if [ -d data/incoming ]; then
+            git add -A -- data/incoming/
+          fi
+
+          if [ -d data/processed ]; then
+            git add -A -- data/processed/
+          fi
+
+          git add models/candidates/ML_automated_candidate.joblib
+          git add reports/automation/retraining_report.json
+          git add reports/automation/retraining_state.json
+
+          if git diff --cached --quiet; then
+            echo "No persistent changes detected."
+          else
+            git commit -m "Update MLOps pipeline state"
+            git push origin HEAD:main
+          fi

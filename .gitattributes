@@ -1,0 +1,21 @@
+# Automatically normalize text files
+* text=auto
+
+# Standardize text files across Windows and Linux
+*.py text eol=lf
+*.csv text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.txt text eol=lf
+*.md text eol=lf
+*.toml text eol=lf
+Dockerfile text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# Preserve binary model files
+*.joblib binary
+*.pt binary
+*.pkl binary
+*.bin binary

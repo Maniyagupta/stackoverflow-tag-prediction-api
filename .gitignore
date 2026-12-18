@@ -1,5 +1,41 @@
+
+# Python virtual environment
 .venv/
+
+# Python cache
 __pycache__/
 .pytest_cache/
 *.pyc
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Temporary files
+*.tmp
+*.log
+
+# Experimental models
 models/ChatGPT_BERT_checkpoints/
+models/candidates/BiLSTM_V3_combined_data.pt
+models/candidates/ML_V2_new_data.joblib
+models/candidates/ML_V3_combined_data.joblib
+
+# Local ingestion test files
+ingestion_test/
+data/processed/daily_update_test_*.csv
+
+# Retraining state backups
+reports/automation/retraining_state_backup.json
+
+# Regenerated training dataset
+data/training_dataset.csv
+
+# Duplicate evaluation dataset
+reports/retraining/held_out_test.csv
+
+# Latest pipeline execution logs
+reports/automation/pipeline_report.json
+reports/retraining/data_ingestion_report.json
